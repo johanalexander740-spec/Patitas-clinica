@@ -1,16 +1,17 @@
 # Patitas-clinica
 Aprendizaje de Nodos y la diferencia de arrays con una clínica veterinaria
+
 # Min reto 1 
 Crear el proyecto y representar atenciones clínicas como nodos enlazados manualmente, recorriéndolos de principio a fin.
 
 # Pasos
-Cree el nodo con su configuracion en Nodo, para que luego en nodos se pueda llamar la configuracion (tengo entendido que asi funciona esto).
+1. Cree el nodo con su configuracion en Nodo, para que luego en nodos se pueda llamar la configuracion (tengo entendido que asi funciona esto).
 
-Luego se crean los objetos con los datos del moodle, esos objetos adoptan la configuracion del class Nodo creado en Nodo.
+2. Luego se crean los objetos con los datos del moodle, esos objetos adoptan la configuracion del class Nodo creado en Nodo.
 
-Enlace los nodos n1, n2 y n3 de manera manual y luego construi el while que lee cada dato de cada objeto para luego sumarlo a la constante let costoTotal y lo suma con el dato.costo de todos los objetos.
+3. Enlace los nodos n1, n2 y n3 de manera manual y luego construi el while que lee cada dato de cada objeto para luego sumarlo a la constante let costoTotal y lo suma con el dato.costo de todos los objetos.
 
-Asi luego muestra en el console.log  muestra el costo total de todas las intervenciones de la gata Lola y en orden cronologico sus atenciones.
+4. Asi luego muestra en el console.log  muestra el costo total de todas las intervenciones de la gata Lola y en orden cronologico sus atenciones.
 
 # Lo que aprendi
 
@@ -22,5 +23,50 @@ en Nodo.js creamos la estructura, y se deja .siguiente = null, para que en nodos
 
 
 # Paso 6
-N1 -> NULL -> N3 -> NULL
+*N1 -> NULL -> N3 -> NULL*
 Lo que sucede en este recorrido de nodos es que al no asignar un nodo despues del primero el ciclo se rompe y termina el recorrido.
+
+
+## Minireto 2
+
+Enlazar nodos a mano funcionó, pero nadie en Patitas lo haría así. El sistema necesita una estructura que agregue atenciones nuevas al final del historial en un instante, sin importar cuántas tenga ya, y que permita registrar al inicio las atenciones antiguas que se están digitalizando desde papel.
+
+# Objetivo
+
+Implementar una lista enlazada con referencias a cabeza y cola, inserción al inicio y al final en tiempo constante y recorrido.
+
+# Paso 1
+
+Si agrego la lista vacia al inicio el nuevo nodo se convierte tanto en la cabeza
+como en la cola
+
+pero si este ya tiene nodos, pues el primer nodo apunra asi mismo y se convierte  en la cabeza y en la cola asi mismo.
+
+Si este ya tiene nodos adentro
+* El `nuevoNodo.siguiente` **apunta a** la `cabeza` actual.
+* La referencia **cabeza** se mueve para apuntar al `nuevoNodo`.
+* La **cola** no se mueve (sigue al final).
+
+Si la lista está vacía El nuevo nodo se convierte tanto en la cabeza como en la cola
+
+Si ya tiene nodos
+1. La **cola** **actual** actualiza su propiedad `siguiente` para **apuntar al** `nuevoNodo`.
+2. La referencia **cola** se mueve para **apuntar al** `nuevoNodo`.
+3. La **cabeza** no se mueve (sigue al inicio).
+
+# Resultados min reto 2
+
+-----Resultados de pruebas nodos----
+lista.js:2
+Cabeza (debe ser null): null
+lista.js:5
+Cola (Debe ser null): null
+lista.js:6
+Tamaño(El resultado total de los tamaños) 0
+lista.js:7
+¿Está vacía? (debe ser true): true
+
+se mostraron los valores de cada lista, cree objeto y lo agregue a la lista enlazada, luego recorri cada lista y mostre los valores de cada una de ellas. la lista se compone de 3 objetos.
+
+entendi la conexion de nodo y como llamar un nodo a otro nodo, la reasignacion de los nodos con if y que pasa cuando no tienen listas los nodos, que psucede con un nodo head y tail cuando se empieza sin datos y como reasignarlos cuando tenga datos.
+
