@@ -59,6 +59,45 @@ class ListaEnlazada {
     totalTamanio() {
         return this.tamanio;
     }
+    //----Opcional------
+    buscar(condicion) {
+        let nodoActual = this.cabeza;
+        while (nodoActual !== null) {
+            if (condicion(nodoActual.dato)) {
+                return nodoActual.dato;
+            }
+            nodoActual = nodoActual.siguiente;
+        }
+
+        return null;
+
+    }
+
+    insertarDespuesDe(condicion, dato) {
+
+        let nodoActual = this.cabeza;
+
+        while (nodoActual !== null) {
+            if (condicion(nodoActual.dato)) {
+                const nuevoNodo = new Nodo(dato);
+                nuevoNodo.siguiente = nodoActual.siguiente;
+                nodoActual.siguiente = nuevoNodo;
+                this.tamanio++;
+                return true;
+            }
+            nodoActual = nodoActual.siguiente;
+
+        }
+        return false;
+    }
+
+    //-----opcional-------
+
 }
+
+
+
+
+
 
 module.exports = ListaEnlazada;

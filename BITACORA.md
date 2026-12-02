@@ -70,3 +70,14 @@ se mostraron los valores de cada lista, cree objeto y lo agregue a la lista enla
 
 entendi la conexion de nodo y como llamar un nodo a otro nodo, la reasignacion de los nodos con if y que pasa cuando no tienen listas los nodos, que psucede con un nodo head y tail cuando se empieza sin datos y como reasignarlos cuando tenga datos.
 
+# Minreto 3
+
+Deje a construccion del reto 3 y segui con la construccion del min reto 7 segun ell moodle, se que tenemos una guia nueva en el discord que angelo nos recomendo seguir pero almenos quiero terminar el día 1 con el orden que ya tenia.
+
+En este punto aprendi a reorganizar los nodos para poder insertarlos despues de uno y antes del otro, a la hora de hacerlo estos se tienes que referenciar al siguiente o al anterior y posterior ocupar su posicide no ser asi el nodo quedaria flotando en el espacio sin conexion algunaon.
+
+El recorrer es para que la cabeza pueda recorrer los nodos e didentifcar un dato/valor u objeto que quiera que extraiga y para eso le digo que se detenga cuado encuentre ese elementos.
+
+El arreglo pushea los nuevos valores dentro de la fila de nodos.
+
+El estavacio es para que pueda recorrer los nodos ya que si destecta que la cabeza es null y el tamanio es cero indica que evidentemente esta vacio y tiene que empezar a recorrer los nodos para analizar los datos y total es para que siga en caso de que la lista este vacia.
