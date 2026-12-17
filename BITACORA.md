@@ -81,3 +81,43 @@ El recorrer es para que la cabeza pueda recorrer los nodos e didentifcar un dato
 El arreglo pushea los nuevos valores dentro de la fila de nodos.
 
 El estavacio es para que pueda recorrer los nodos ya que si destecta que la cabeza es null y el tamanio es cero indica que evidentemente esta vacio y tiene que empezar a recorrer los nodos para analizar los datos y total es para que siga en caso de que la lista este vacia.
+
+## Minireto 3: corregir el historial sin romper la cadena
+
+En este reto me tocó arreglar la forma de eliminar datos de la lista enlazada. Al principio lo más confuso fue recordar que cada ubicación necesita cambios distintos para que la cadena no se rompa.
+
+### Cuando elimino el primer nodo
+
+Antes tenía cabeza -> nodo A -> nodo B -> nodo C -> null.
+
+Al eliminar el nodo A cambie la cabeza y ahora quedó cabeza -> nodo B -> nodo C -> null.
+
+Si solo había un nodo, dejé la cabeza y la cola como `null` y el tamaño quedó en cero.
+
+### Cuando elimino un nodo del medio
+
+Antes tenía nodo A -> nodo B -> nodo C.
+
+Después de eliminar el nodo B, hice que nodo A apuntara directamente a nodo C. La cabeza y la cola no cambian.
+
+### Cuando elimino el último nodo
+
+Antes tenía nodo A -> nodo B -> nodo C -> null.
+
+Para eliminar el nodo C recorrí la lista hasta encontrar el nodo B. Luego hice que B apuntara a null. Así, el nodo B se convirtió en la nueva cola.
+
+### Complejidad Big O
+
+- `buscar(condicion)` tarda O(n), porque a veces tengo que revisar todos los nodos.
+- `insertarDespuesDe(condicion, dato)` tarda O(n), porque primero debo encontrar el nodo indicado.
+- `eliminar(condicion)` tarda O(n), porque puede recorrer la lista desde la cabeza hasta encontrar el dato.
+
+Agregar al final sigue siendo O(1) gracias a la referencia `cola`. Buscar un dato, agregar después de él o eliminarlo sí requiere recorrer.
+
+### Lo que aprendí
+
+- Para eliminar la cola necesito guardar el nodo anterior y cambiar su `siguiente` a `null`.
+- Para eliminar la cabeza solo tengo que mover la referencia `cabeza`.
+- Si queda un solo nodo y lo elimino, debo limpiar la cabeza y la cola.
+- Si el dato no existe, la lista no debe cambiar y `eliminar()` devuelve `null`.
+- Cuando elimino un nodo, resto uno al tamaño. Cuando inserto después de la cola, sumo uno y actualizo `cola`.
