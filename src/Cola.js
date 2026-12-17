@@ -4,7 +4,7 @@ class Cola {
     constructor() {
         this.frente = null;
         this.final = null;
-        this.tamanio = 0;
+        this.cantidad = 0;
     }
 
     encolar(dato) {
@@ -18,7 +18,7 @@ class Cola {
             this.final = nuevoNodo;
         }
 
-        this.tamanio++;
+        this.cantidad++;
     }
 
     desencolar() {
@@ -28,7 +28,7 @@ class Cola {
 
         const dato = this.frente.dato;
         this.frente = this.frente.siguiente;
-        this.tamanio--;
+        this.cantidad--;
 
         if (this.frente === null) {
             this.final = null;
@@ -46,7 +46,11 @@ class Cola {
     }
 
     obtenerTamanio() {
-        return this.tamanio;
+        return this.cantidad;
+    }
+
+    tamanio() {
+        return this.cantidad;
     }
 }
 

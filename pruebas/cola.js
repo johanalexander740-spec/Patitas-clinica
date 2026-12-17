@@ -88,3 +88,50 @@ verificar(
         sala.llamarSiguiente() === null &&
         sala.estadoSala().total === 0
 );
+
+const CANTIDAD_BENCHMARK = 100000;
+
+function medirMilisegundos(callback) {
+    const inicio = process.hrtime.bigint();
+    callback();
+    const fin = process.hrtime.bigint();
+    return Number(fin - inicio) / 1000000;
+}
+
+const colaNodos = new Cola();
+const tiempoEncolarNodos = medirMilisegundos(() => {
+    for (let i = 0; i < CANTIDAD_BENCHMARK; i++) {
+        colaNodos.encolar({ id: i });
+    }
+});
+const tiempoDesencolarNodos = medirMilisegundos(() => {
+    for (let i = 0; i < CANTIDAD_BENCHMARK; i++) {
+        colaNodos.desencolar();
+    }
+});
+
+const colaArreglo = [];
+const tiempoEncolarArreglo = medirMilisegundos(() => {
+    for (let i = 0; i < CANTIDAD_BENCHMARK; i++) {
+        colaArreglo.push({ id: i });
+    }
+});
+const tiempoDesencolarArreglo = medirMilisegundos(() => {
+    for (let i = 0; i < CANTIDAD_BENCHMARK; i++) {
+        colaArreglo.shift();
+    }
+});
+
+verificar(
+    'Los 100.000 turnos terminan vacíos en ambas implementaciones',
+    colaNodos.estaVacia() &&
+        colaNodos.obtenerTamanio() === 0 &&
+        colaNodos.tamanio() === 0 &&
+        colaArreglo.length === 0
+);
+
+console.log('\nMedición de 100.000 turnos');
+console.log(`Cola con nodos - encolar: ${tiempoEncolarNodos.toFixed(3)} ms`);
+console.log(`Cola con nodos - desencolar: ${tiempoDesencolarNodos.toFixed(3)} ms`);
+console.log(`Arreglo con push/shift - encolar: ${tiempoEncolarArreglo.toFixed(3)} ms`);
+console.log(`Arreglo con push/shift - desencolar: ${tiempoDesencolarArreglo.toFixed(3)} ms`);

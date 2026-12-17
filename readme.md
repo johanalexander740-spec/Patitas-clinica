@@ -29,6 +29,7 @@ node pruebas/listaCasosBorde.js
 node pruebas/pila.js
 node pruebas/editor.js
 node pruebas/cola.js
+node pruebas/recepcion.js
 ```
 
 ## Estructuras del proyecto
@@ -38,7 +39,36 @@ node pruebas/cola.js
 - `RegistroClinico`: organiza las listas de atenciones por nombre de mascota.
 - `Cola`: organiza los pacientes por orden de llegada.
 - `SalaEspera`: tiene una fila normal y otra de urgencias.
+- `Recepcion`: coordina las consultas generales y las urgencias.
 - `Pila`: guarda acciones que se pueden deshacer o rehacer.
 - `Editor`: usa las pilas para corregir cambios en los historiales.
 - `src/reporte.js`: agrega los datos de ejemplo y muestra el reporte.
 - `src/simulacion.js`: muestra una mañana de atención en la clínica.
+
+## Cola de espera - FIFO
+
+La cola guarda una referencia al `frente` y al `final`. Los turnos entran por el final
+y salen por el frente, por lo que conserva el orden de llegada:
+
+```text
+frente -> Turno A -> Turno B -> Turno C -> final
+```
+
+- `encolar`: O(1), agrega el turno al final.
+- `desencolar`: O(1), avanza el frente y limpia ambos extremos si queda vacía.
+- `verFrente`: O(1).
+- `estaVacia`: O(1).
+- `tamanio` y `obtenerTamanio`: O(1).
+
+### Medición con 100.000 turnos
+
+Ejecutada en este equipo con `node pruebas/cola.js`:
+
+| Implementación | Encolar | Desencolar |
+|---|---:|---:|
+| Cola con nodos | 127,908 ms | 9,236 ms |
+| Arreglo con `push` y `shift` | 9,816 ms | 3306,616 ms |
+
+`push` fue rápido, pero `shift` tuvo que desplazar 99.999 elementos en cada operación.
+Por eso el nodo con referencias al frente y al final es adecuado para una cola clínica:
+encolar y desencolar crecen de forma constante sin depender del tamaño de la fila.

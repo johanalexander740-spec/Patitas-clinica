@@ -175,3 +175,71 @@ Llegó Toby a la fila normal, después Lola como urgencia y luego Mía a la fila
 También usé el Editor cuando me equivoqué escribiendo la atención de Lola. Primero guardé el dato mal, luego usé deshacer para quitarlo y agregué el dato corregido. Como hice un cambio nuevo, ya no se podía rehacer el dato equivocado.
 
 Al final quedaron las tres atenciones guardadas en los historiales y no quedaron pacientes esperando. Me quedó más claro que la Cola sirve para organizar quién espera, la Pila para deshacer y la lista enlazada para guardar las atenciones.
+
+## Registro de IA - MiniReto 5
+
+### ¿Para qué usé la IA y qué problema tenía?
+
+Necesitaba cerrar el MiniReto 5: medir encolar y desencolar con 100.000 turnos y comprobar
+que la cola mantuviera FIFO. También debía dejar un método compatible llamado `tamanio`.
+
+### ¿Qué le pregunté exactamente?
+
+Pedí revisar la implementación existente de `Cola`, agregar el alias de tamaño, ampliar
+`pruebas/cola.js` con casos normales y borde y medir nodos frente a arreglo con `push/shift`.
+
+### ¿Cómo comprobé la respuesta?
+
+Ejecuté `node pruebas/cola.js`. Todas las comprobaciones dieron `OK`, incluida la cola
+después de los 100.000 turnos. En la última ejecución, encolar con nodos tardó 127,908 ms,
+desencolar con nodos 9,236 ms, encolar con arreglo 9,816 ms y desencolar con arreglo
+3306,616 ms.
+
+### ¿Qué usé, cambié o descarté?
+
+Usé la estructura existente con referencias `frente` y `final`, que ya garantizaba FIFO.
+Agregué `tamanio()` sin reemplazar `obtenerTamanio()`. En las pruebas medí las dos
+implementaciones por separado y conservé los tiempos reales. No cambié la complejidad
+teórica: en ambos extremos la cola enlazada permanece en O(1); `shift()` del arreglo es
+O(n) por operación y hace crecer mucho el costo al desacolar.
+
+### Corrección aplicada a la cola
+
+Al verificar nuevamente `pruebas/cola.js`, la prueba del alias `tamanio()` mostró un error:
+`colaNodos.tamanio is not a function`. La causa fue que el constructor guardaba el contador
+interno en `this.tamanio = 0`, y esa propiedad tenía el mismo nombre que el método
+`tamanio()`. Al quedar el valor numérico 0 en la instancia, ocultaba el método del prototipo.
+
+Para corregirlo cambié el contador interno de la clase por `cantidad`. Ahora `encolar`
+incrementa `cantidad`, `desencolar` la disminuye y ambos métodos `obtenerTamanio()` y
+`tamanio()` devuelven `cantidad`. También agregué una comprobación con
+`colaNodos.tamanio() === 0` después de vaciar los 100.000 turnos.
+
+Ejecuté otra vez `node pruebas/cola.js` y todas las pruebas terminaron con `OK`. Esta
+corrección confirmó que una propiedad y un método no pueden compartir el mismo nombre
+dentro de la misma instancia; el contador interno debía llamarse distinto.
+
+## MiniReto 6 - Recepción y reloj
+
+Implementé `Recepcion` con dos colas: urgencias y consultas generales. `registrarLlegada`
+elige la fila según el tipo, y `llamarSiguiente` revisa primero urgencias. Cada cola conserva
+FIFO.
+
+En la simulación inicié el reloj a las 08:00 y un consultorio con atenciones de 20 minutos.
+Antes de elegir el siguiente turno incorporé todas las llegadas menores o iguales al reloj,
+incluida la llegada exactamente a la hora de liberar el consultorio.
+
+La traza produjo el orden esperado:
+
+| Orden | Mascota | Tipo | Llegada | Inicio | Espera |
+|---|---|---|---|---|---:|
+| 1 | Toby | General | 08:00 | 08:00 | 0 min |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 10 min |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 15 min |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 0 min |
+| 5 | Max | General | 08:05 | 09:20 | 75 min |
+| 6 | Simón | General | 08:20 | 09:40 | 80 min |
+| 7 | Nala | General | 08:40 | 10:00 | 80 min |
+
+Las urgencias tuvieron 8,33 minutos de espera promedio y las consultas generales 58,75
+minutos. Al cierre quedaron cero pacientes pendientes.

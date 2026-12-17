@@ -1,80 +1,82 @@
-const SalaEspera = require('./SalaEspera');
-const RegistroClinico = require('./RegistroClinico');
-const Editor = require('./Editor');
+const Recepcion = require('./Recepcion');
 
-const sala = new SalaEspera();
-const registro = new RegistroClinico();
-const editor = new Editor(registro);
-const pacientesAtendidos = [];
+const recepcion = new Recepcion();
+const DURACION_ATENCION = 20;
 
-const pacientes = [
-    { nombre: 'Toby', motivo: 'Control por cojera', veterinario: 'Dr. Gómez', costo: 60000 },
-    { nombre: 'Lola', motivo: 'Vacunación anual', veterinario: 'Dra. Ríos', costo: 85000 },
-    { nombre: 'Mía', motivo: 'Control general', veterinario: 'Dra. Ríos', costo: 40000 }
+const llegadas = [
+    { nombre: 'Toby', tipo: 'general', llegada: 480 },
+    { nombre: 'Max', tipo: 'general', llegada: 485 },
+    { nombre: 'Luna', tipo: 'urgencia', llegada: 490 },
+    { nombre: 'Simón', tipo: 'general', llegada: 500 },
+    { nombre: 'Kira', tipo: 'urgencia', llegada: 505 },
+    { nombre: 'Nala', tipo: 'general', llegada: 520 },
+    { nombre: 'Rocky', tipo: 'urgencia', llegada: 540 }
 ];
 
-console.log('Llegan pacientes a Patitas.');
-sala.llegarPaciente(pacientes[0]);
-console.log('Llegó Toby: turno normal.');
-sala.llegarPaciente(pacientes[1], true);
-console.log('Llegó Lola: urgencia.');
-sala.llegarPaciente(pacientes[2]);
-console.log('Llegó Mía: turno normal.');
-
-console.log(`Pacientes en espera: ${sala.estadoSala().total}`);
-
-let paciente;
-while ((paciente = sala.llamarSiguiente()) !== null) {
-    console.log(`\nSe atiende a ${paciente.nombre}.`);
-
-    if (paciente.nombre === 'Lola') {
-        const atencionIncorrecta = {
-            fecha: '17/12',
-            motivo: 'Vacunación anula',
-            veterinario: paciente.veterinario,
-            costo: paciente.costo
-        };
-        editor.agregar(paciente.nombre, atencionIncorrecta);
-        console.log('Se digitó mal el motivo de la atención.');
-
-        editor.deshacer();
-        console.log('Se deshizo el dato incorrecto.');
-
-        const atencionCorregida = {
-            fecha: '17/12',
-            motivo: paciente.motivo,
-            veterinario: paciente.veterinario,
-            costo: paciente.costo
-        };
-        editor.agregar(paciente.nombre, atencionCorregida);
-        console.log('Se guardó el motivo corregido.');
-        console.log(`¿Se puede rehacer el dato incorrecto?: ${editor.rehacer()}`);
-    } else {
-        editor.agregar(paciente.nombre, {
-            fecha: '17/12',
-            motivo: paciente.motivo,
-            veterinario: paciente.veterinario,
-            costo: paciente.costo
-        });
-    }
-
-    pacientesAtendidos.push(paciente.nombre);
+function formatearHora(minutos) {
+    const horas = Math.floor(minutos / 60);
+    const resto = minutos % 60;
+    return `${String(horas).padStart(2, '0')}:${String(resto).padStart(2, '0')}`;
 }
 
-console.log('\nResumen de la mañana');
-console.log(`Pacientes atendidos: ${pacientesAtendidos.join(', ')}`);
-console.log(`Pacientes pendientes: ${sala.estadoSala().total}`);
+console.log('Simulación de la mañana - consultorio de 20 minutos');
+console.log('Orden | Mascota | Tipo | Llegada | Inicio | Espera');
 
-registro.historiales.forEach((historial, mascota) => {
-    let costoTotal = 0;
-    console.log(`\nHistorial de ${mascota}:`);
-    historial.recorrer(atencion => {
-        console.log(
-            `${atencion.fecha} | ${atencion.motivo} | ` +
-            `${atencion.veterinario} | $${atencion.costo}`
-        );
-        costoTotal += atencion.costo;
+let reloj = 480;
+let siguienteLlegada = 0;
+let orden = 0;
+const reporte = [];
+
+while (orden < llegadas.length || siguienteLlegada < llegadas.length ||
+    recepcion.estadoRecepcion().total > 0) {
+    while (siguienteLlegada < llegadas.length &&
+        llegadas[siguienteLlegada].llegada <= reloj) {
+        const turno = llegadas[siguienteLlegada];
+        recepcion.registrarLlegada(turno, turno.tipo);
+        siguienteLlegada++;
+    }
+
+    if (recepcion.estadoRecepcion().total === 0) {
+        if (siguienteLlegada < llegadas.length) {
+            reloj = llegadas[siguienteLlegada].llegada;
+            continue;
+        }
+        break;
+    }
+
+    const turno = recepcion.llamarSiguiente();
+    const inicio = reloj;
+    const espera = inicio - turno.llegada;
+    orden++;
+
+    reporte.push({
+        orden,
+        nombre: turno.nombre,
+        tipo: turno.tipo,
+        llegada: turno.llegada,
+        inicio,
+        espera
     });
-    console.log(`Atenciones: ${historial.obtenerTamanio()}`);
-    console.log(`Costo total: $${costoTotal}`);
-});
+
+    console.log(
+        `${orden} | ${turno.nombre} | ${turno.tipo} | ` +
+        `${formatearHora(turno.llegada)} | ${formatearHora(inicio)} | ${espera} min`
+    );
+
+    reloj += DURACION_ATENCION;
+}
+
+const urgencias = reporte.filter(turno => turno.tipo === 'urgencia');
+const consultas = reporte.filter(turno => turno.tipo === 'general');
+const promedioUrgencias = urgencias.length === 0
+    ? 0
+    : urgencias.reduce((total, turno) => total + turno.espera, 0) / urgencias.length;
+const promedioConsultas = consultas.length === 0
+    ? 0
+    : consultas.reduce((total, turno) => total + turno.espera, 0) / consultas.length;
+
+console.log('\nResumen');
+console.log(`Pacientes atendidos: ${reporte.length}`);
+console.log(`Espera promedio urgencias: ${promedioUrgencias.toFixed(2)} minutos`);
+console.log(`Espera promedio consultas generales: ${promedioConsultas.toFixed(2)} minutos`);
+console.log(`Pacientes pendientes: ${recepcion.estadoRecepcion().total}`);
