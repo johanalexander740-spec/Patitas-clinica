@@ -1,4 +1,4 @@
-import Nodo from "../src/Nodo.js";
+const Nodo = require('../src/Nodo');
 
 const n1 = new Nodo({ fecha: "02/02", motivo: "Vacunación anual", veterinario: "Dra. Ríos", costo: 85000 });
 const n2 = new Nodo({ fecha: "15/03", motivo: "Control de peso", veterinario: "Dr. Gómez", costo: 40000 });
