@@ -110,3 +110,60 @@ verificarPaso(
     [],
     'Paso 8: rehacer vacío no cambia el historial'
 );
+
+const posiciones = new Editor();
+posiciones.agregar('Mía', { id: 'X' });
+posiciones.agregar('Mía', { id: 'Y' });
+posiciones.agregar('Mía', { id: 'Z' });
+
+posiciones.eliminar('Mía', atencion => atencion.id === 'Y');
+verificarPasoAvanzado(
+    posiciones,
+    'Mía',
+    ['X', 'Z'],
+    'Eliminar una atención intermedia conserva el orden'
+);
+
+posiciones.deshacer();
+verificarPasoAvanzado(
+    posiciones,
+    'Mía',
+    ['X', 'Y', 'Z'],
+    'Deshacer una eliminación intermedia restaura la posición'
+);
+
+posiciones.rehacer();
+verificarPasoAvanzado(
+    posiciones,
+    'Mía',
+    ['X', 'Z'],
+    'Rehacer elimina otra vez la atención intermedia'
+);
+
+posiciones.deshacer();
+posiciones.eliminar('Mía', atencion => atencion.id === 'X');
+posiciones.deshacer();
+verificarPasoAvanzado(
+    posiciones,
+    'Mía',
+    ['X', 'Y', 'Z'],
+    'Deshacer elimina la cabeza y restaura el primer dato'
+);
+
+posiciones.rehacer();
+verificarPasoAvanzado(
+    posiciones,
+    'Mía',
+    ['Y', 'Z'],
+    'Rehacer vuelve a eliminar la cabeza'
+);
+
+function verificarPasoAvanzado(editorAvanzado, mascota, idsEsperados, nombre) {
+    const historial = editorAvanzado.registro.obtenerHistorial(mascota);
+    const ids = historial.aArreglo().map(atencion => atencion.id);
+
+    if (ids.join(',') !== idsEsperados.join(',')) {
+        throw new Error(`Fallo en ${nombre}`);
+    }
+    console.log(`OK: ${nombre}`);
+}

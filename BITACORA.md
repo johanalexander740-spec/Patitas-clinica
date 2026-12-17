@@ -243,3 +243,22 @@ La traza produjo el orden esperado:
 
 Las urgencias tuvieron 8,33 minutos de espera promedio y las consultas generales 58,75
 minutos. Al cierre quedaron cero pacientes pendientes.
+
+## MiniReto 7 - Pila y editor
+
+Comprobé primero los ocho pasos del editor con `node pruebas/editor.js`: agregar A,
+agregar B, eliminar A, deshacer dos veces, rehacer, agregar C y intentar rehacer con
+la pila vacía. Todos dieron `OK`.
+
+Después añadí casos con eliminación intermedia y eliminación de la cabeza. El editor
+guardó el índice de cada eliminación, por eso pudo restaurar el dato exactamente en su
+posición al deshacer y volver a eliminarlo al rehacer.
+
+La prueba confirma que:
+
+- Agregar y eliminar registran una acción en deshacer.
+- Deshacer mueve la acción a rehacer.
+- Rehacer mueve la acción de vuelta a deshacer.
+- Una acción nueva vacía rehacer.
+- Una petición de deshacer o rehacer sobre una pila vacía devuelve `false` o no cambia
+  el historial.

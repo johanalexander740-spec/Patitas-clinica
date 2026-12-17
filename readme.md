@@ -72,3 +72,12 @@ Ejecutada en este equipo con `node pruebas/cola.js`:
 `push` fue rápido, pero `shift` tuvo que desplazar 99.999 elementos en cada operación.
 Por eso el nodo con referencias al frente y al final es adecuado para una cola clínica:
 encolar y desencolar crecen de forma constante sin depender del tamaño de la fila.
+
+## Pila y editor - deshacer y rehacer
+
+`Pila` almacena acciones con una referencia al tope y las operaciones son O(1).
+`Editor` guarda cambios de agregar y eliminar en la pila de deshacer. Cada deshacer
+mueve la acción a la pila de rehacer; una acción nueva limpia el rehacer.
+
+Las eliminaciones guardan el índice original. Al deshacer una eliminación se inserta
+el dato en esa posición; al rehacer se elimina nuevamente desde el mismo índice.
