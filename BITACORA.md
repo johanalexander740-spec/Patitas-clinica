@@ -23,8 +23,12 @@ en Nodo.js creamos la estructura, y se deja .siguiente = null, para que en nodos
 
 
 # Paso 6
-*N1 -> NULL -> N3 -> NULL*
-Lo que sucede en este recorrido de nodos es que al no asignar un nodo despues del primero el ciclo se rompe y termina el recorrido.
+
+Antes tenía cabeza -> N1 -> N2 -> N3 -> null.
+
+Para probar qué pasa cuando se pierde un enlace, cambié el siguiente de N1 a null. El recorrido quedó cabeza -> N1 -> null. N2 y N3 todavía están enlazados entre ellos, pero ya no se pueden alcanzar empezando desde cabeza.
+
+El recorrido solo muestra N1 y se detiene al llegar a null. Aprendí que si se pierde un enlace, los nodos que vienen después dejan de aparecer en el recorrido.
 
 
 ## Minireto 2
@@ -35,40 +39,25 @@ Enlazar nodos a mano funcionó, pero nadie en Patitas lo haría así. El sistema
 
 Implementar una lista enlazada con referencias a cabeza y cola, inserción al inicio y al final en tiempo constante y recorrido.
 
-# Paso 1
+# Inserciones al inicio y al final
 
-Si agrego la lista vacia al inicio el nuevo nodo se convierte tanto en la cabeza
-como en la cola
+Cuando la lista está vacía y agrego A al inicio, queda cabeza y cola -> A -> null.
 
-pero si este ya tiene nodos, pues el primer nodo apunra asi mismo y se convierte  en la cabeza y en la cola asi mismo.
+Cuando ya hay un nodo A y agrego B al inicio, queda cabeza -> B -> A -> null. La cola sigue siendo A.
 
-Si este ya tiene nodos adentro
-* El `nuevoNodo.siguiente` **apunta a** la `cabeza` actual.
-* La referencia **cabeza** se mueve para apuntar al `nuevoNodo`.
-* La **cola** no se mueve (sigue al final).
+Cuando hay varios nodos A -> B y agrego C al inicio, queda cabeza -> C -> A -> B -> null. La cola sigue siendo B.
 
-Si la lista está vacía El nuevo nodo se convierte tanto en la cabeza como en la cola
+Si agrego A al final de una lista vacía, cabeza y cola -> A -> null.
 
-Si ya tiene nodos
-1. La **cola** **actual** actualiza su propiedad `siguiente` para **apuntar al** `nuevoNodo`.
-2. La referencia **cola** se mueve para **apuntar al** `nuevoNodo`.
-3. La **cabeza** no se mueve (sigue al inicio).
+Si ya hay un nodo A y agrego B al final, queda cabeza -> A -> B -> null. La cola pasa a ser B.
 
-# Resultados min reto 2
+Si ya hay varios nodos A -> B y agrego C al final, queda cabeza -> A -> B -> C -> null. La cola pasa a ser C.
 
------Resultados de pruebas nodos----
-lista.js:2
-Cabeza (debe ser null): null
-lista.js:5
-Cola (Debe ser null): null
-lista.js:6
-Tamaño(El resultado total de los tamaños) 0
-lista.js:7
-¿Está vacía? (debe ser true): true
+### Complejidad y lo que aprendí
 
-se mostraron los valores de cada lista, cree objeto y lo agregue a la lista enlazada, luego recorri cada lista y mostre los valores de cada una de ellas. la lista se compone de 3 objetos.
+Agregar al inicio y al final tarda O(1), porque solo cambio unas referencias. Recorrer y convertir la lista en arreglo tarda O(n), porque se revisan todos los nodos. Revisar si está vacía y obtener su tamaño tarda O(1).
 
-entendi la conexion de nodo y como llamar un nodo a otro nodo, la reasignacion de los nodos con if y que pasa cuando no tienen listas los nodos, que psucede con un nodo head y tail cuando se empieza sin datos y como reasignarlos cuando tenga datos.
+Aprendí que la cabeza marca el principio y la cola el final. Cuando la lista está vacía, el primer nodo es las dos cosas. En las pruebas revisé la cabeza, la cola, el tamaño y el orden de los datos en los seis casos.
 
 # Minreto 3
 
