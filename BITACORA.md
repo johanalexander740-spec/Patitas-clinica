@@ -121,3 +121,23 @@ Agregar al final sigue siendo O(1) gracias a la referencia `cola`. Buscar un dat
 - Si queda un solo nodo y lo elimino, debo limpiar la cabeza y la cola.
 - Si el dato no existe, la lista no debe cambiar y `eliminar()` devuelve `null`.
 - Cuando elimino un nodo, resto uno al tamaño. Cuando inserto después de la cola, sumo uno y actualizo `cola`.
+
+## Minireto 4: historiales completos
+
+En este reto hice una clase que guarda el historial de cada mascota. Usé un Map para encontrar la mascota por su nombre y una lista enlazada para guardar sus atenciones.
+
+Pude crear los historiales de Lola, Toby y Mía. Después recorrí cada lista para mostrar las atenciones, contar cuántas hay y sumar los costos.
+
+También usé `buscar()` para encontrar si había una vacunación. Lola y Toby sí tienen vacunación. Mía no tiene vacunación registrada y por eso aparece "sin registro".
+
+### Lista enlazada y arreglo
+
+| Operación | Lista enlazada | Arreglo |
+|---|---|---|
+| Agregar al final | O(1), porque tengo la referencia cola | O(1), pero puede ser O(n) si tiene que aumentar el espacio |
+| Agregar al inicio | O(1), porque cambio cabeza | O(n), porque tengo que correr todos los datos |
+| Acceder a la atención número k | O(k), porque debo recorrer desde cabeza | O(1), porque uso la posición |
+| Buscar | O(n), porque puede revisar todos los nodos | O(n), porque puede revisar todas las posiciones |
+| Eliminar la primera | O(1), porque cambio cabeza | O(n), porque tengo que mover los datos |
+
+Lo que aprendí fue que la lista enlazada sirve bien para agregar al inicio y al final, pero no es fácil llegar directamente a un dato por su número. El arreglo sí permite acceder rápido por posición.
