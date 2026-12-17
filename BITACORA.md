@@ -141,3 +141,18 @@ También usé `buscar()` para encontrar si había una vacunación. Lola y Toby s
 | Eliminar la primera | O(1), porque cambio cabeza | O(n), porque tengo que mover los datos |
 
 Lo que aprendí fue que la lista enlazada sirve bien para agregar al inicio y al final, pero no es fácil llegar directamente a un dato por su número. El arreglo sí permite acceder rápido por posición.
+
+## Reto de la pila: deshacer y rehacer
+
+Hice la pila con nodos porque así puedo poner y quitar el último dato sin mover los demás. `apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio` trabajan en O(1).
+
+Probé esta secuencia con el historial de Lola. En las pilas escribí primero lo que está en el tope:
+
+1. Agregué A. Historial: A. Deshacer: agregar A. Rehacer: vacía.
+2. Agregué B. Historial: A -> B. Deshacer: agregar B -> agregar A. Rehacer: vacía.
+3. Eliminé A. Historial: B. Deshacer: eliminar A -> agregar B -> agregar A. Rehacer: vacía.
+4. Deshice. Historial: A -> B. Deshacer: agregar B -> agregar A. Rehacer: eliminar A.
+5. Deshice otra vez. Historial: A. Deshacer: agregar A. Rehacer: agregar B -> eliminar A.
+6. Rehice. Historial: A -> B. Deshacer: agregar B -> agregar A. Rehacer: eliminar A.
+7. Agregué C. Historial: A -> B -> C. Deshacer: agregar C -> agregar B -> agregar A. Rehacer: vacía.
+8. Intenté rehacer. Como no había acciones en esa pila, el historial quedó A -> B -> C.
