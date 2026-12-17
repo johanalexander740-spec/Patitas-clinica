@@ -165,3 +165,13 @@ Para encolar y desencolar no tengo que recorrer la cola. Ya guardo dónde empiez
 Aprendí que la Cola trabaja por orden de llegada: el primero que entra es el primero que sale. A esto le dicen FIFO. Para las urgencias usé otra cola. Así las urgencias se llaman antes que los turnos normales, pero los pacientes de cada fila siguen saliendo en el orden en que llegaron.
 
 En la prueba llegaron Normal 1 y Normal 2, y después Urgencia 1 y Urgencia 2. Se llamó primero a Urgencia 1, luego a Urgencia 2, después a Normal 1 y al final a Normal 2. Cuando terminó, las dos filas quedaron vacías.
+
+## Día 2 - MiniReto 8: simulación de la mañana
+
+En esta prueba junté las cosas que ya había hecho. La sala guarda a los pacientes en dos colas. La cola de urgencias se revisa primero, y dentro de cada fila se llama a las personas en el orden en que llegaron.
+
+Llegó Toby a la fila normal, después Lola como urgencia y luego Mía a la fila normal. Aunque Toby llegó primero, atendí primero a Lola. Después pasaron Toby y Mía.
+
+También usé el Editor cuando me equivoqué escribiendo la atención de Lola. Primero guardé el dato mal, luego usé deshacer para quitarlo y agregué el dato corregido. Como hice un cambio nuevo, ya no se podía rehacer el dato equivocado.
+
+Al final quedaron las tres atenciones guardadas en los historiales y no quedaron pacientes esperando. Me quedó más claro que la Cola sirve para organizar quién espera, la Pila para deshacer y la lista enlazada para guardar las atenciones.
