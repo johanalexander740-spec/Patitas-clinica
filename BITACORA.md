@@ -121,13 +121,15 @@ También usé `buscar()` para encontrar si había una vacunación. Lola y Toby s
 
 ### Lista enlazada y arreglo
 
-| Operación | Lista enlazada | Arreglo |
-|---|---|---|
-| Agregar al final | O(1), porque tengo la referencia cola | O(1), pero puede ser O(n) si tiene que aumentar el espacio |
-| Agregar al inicio | O(1), porque cambio cabeza | O(n), porque tengo que correr todos los datos |
-| Acceder a la atención número k | O(k), porque debo recorrer desde cabeza | O(1), porque uso la posición |
-| Buscar | O(n), porque puede revisar todos los nodos | O(n), porque puede revisar todas las posiciones |
-| Eliminar la primera | O(1), porque cambio cabeza | O(n), porque tengo que mover los datos |
+Agregar al final: en la lista enlazada tarda O(1), porque ya sé cuál es el último nodo. En un arreglo normalmente tarda O(1), pero a veces puede tardar O(n) si hay que hacer más espacio.
+
+Agregar al inicio: en la lista enlazada tarda O(1), porque pongo el dato al principio. En un arreglo tarda O(n), porque tengo que mover los otros datos.
+
+Llegar al dato número k: en la lista enlazada tarda O(k), porque avanzo desde el principio hasta encontrarlo. En un arreglo tarda O(1), porque voy directo a esa posición.
+
+Buscar un dato: en las dos estructuras tarda O(n), porque lo tengo que revisar uno por uno.
+
+Quitar el primer dato: en la lista enlazada tarda O(1), porque el segundo queda de primero. En un arreglo tarda O(n), porque tengo que correr los demás datos.
 
 Lo que aprendí fue que la lista enlazada sirve bien para agregar al inicio y al final, pero no es fácil llegar directamente a un dato por su número. El arreglo sí permite acceder rápido por posición.
 
@@ -145,3 +147,21 @@ Probé esta secuencia con el historial de Lola. En las pilas escribí primero lo
 6. Rehice. Historial: A -> B. Deshacer: agregar B -> agregar A. Rehacer: eliminar A.
 7. Agregué C. Historial: A -> B -> C. Deshacer: agregar C -> agregar B -> agregar A. Rehacer: vacía.
 8. Intenté rehacer. Como no había acciones en esa pila, el historial quedó A -> B -> C.
+
+## Día 2 - MiniReto 5: Cola
+
+Antes de hacer la Cola traté de entender qué hacen `frente` y `final`. `frente` es por donde sale el primero y `final` es donde pongo el nuevo.
+
+Si está vacía, frente y final están en `null`. Cuando pongo A queda frente y final -> A -> null, porque solo hay un paciente.
+
+Si ya está A y llega B, queda frente -> A -> B -> null, y `final` queda en B. Si ya hay A y B y llega C, queda frente -> A -> B -> C -> null, y ahora `final` queda en C.
+
+Cuando saco a alguien, siempre sale el que está al frente. Si tengo frente -> A -> B -> C -> null y saco A, queda frente -> B -> C -> null. El final sigue siendo C.
+
+Si solo había A, frente y final apuntan a A. Cuando saco A, los dos vuelven a `null`, porque ya no hay nadie esperando. Si intento sacar de una cola vacía, no hay ningún dato para devolver.
+
+Para encolar y desencolar no tengo que recorrer la cola. Ya guardo dónde empieza y dónde termina, así que las dos operaciones son O(1). Ver quién está primero, revisar si está vacía y mirar el tamaño también son O(1).
+
+Aprendí que la Cola trabaja por orden de llegada: el primero que entra es el primero que sale. A esto le dicen FIFO. Para las urgencias usé otra cola. Así las urgencias se llaman antes que los turnos normales, pero los pacientes de cada fila siguen saliendo en el orden en que llegaron.
+
+En la prueba llegaron Normal 1 y Normal 2, y después Urgencia 1 y Urgencia 2. Se llamó primero a Urgencia 1, luego a Urgencia 2, después a Normal 1 y al final a Normal 2. Cuando terminó, las dos filas quedaron vacías.
