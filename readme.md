@@ -20,6 +20,11 @@ node src/simulacion.js
 
 En la simulación llegan pacientes normales y urgencias. Se atienden las urgencias primero y se muestra cómo corregir una atención usando deshacer.
 
+La simulación registra cada atención terminada con `Editor`. Para demostrar la
+corrección, registra inicialmente la atención de Toby en Lola, deshace esa acción
+y la vuelve a guardar en Toby. Al cierre crea una atención en cada una de las
+siete mascotas atendidas y no deja pacientes pendientes.
+
 Para ejecutar las pruebas:
 
 ```bash
@@ -30,6 +35,7 @@ node pruebas/pila.js
 node pruebas/editor.js
 node pruebas/cola.js
 node pruebas/recepcion.js
+node pruebas/simulacion.js
 ```
 
 ## Estructuras del proyecto

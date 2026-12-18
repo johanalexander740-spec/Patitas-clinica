@@ -1,6 +1,8 @@
 const Recepcion = require('./Recepcion');
+const Editor = require('./Editor');
 
 const recepcion = new Recepcion();
+const editor = new Editor();
 const DURACION_ATENCION = 20;
 
 const llegadas = [
@@ -26,6 +28,7 @@ let reloj = 480;
 let siguienteLlegada = 0;
 let orden = 0;
 const reporte = [];
+const mascotasAtendidas = ['Toby', 'Luna', 'Kira', 'Rocky', 'Max', 'Simón', 'Nala'];
 
 while (orden < llegadas.length || siguienteLlegada < llegadas.length ||
     recepcion.estadoRecepcion().total > 0) {
@@ -58,6 +61,26 @@ while (orden < llegadas.length || siguienteLlegada < llegadas.length ||
         espera
     });
 
+    const atencion = {
+        fecha: formatearHora(inicio),
+        motivo: turno.tipo === 'urgencia'
+            ? 'Atención de urgencia'
+            : 'Consulta general',
+        veterinario: 'Dra. Ríos',
+        costo: 0
+    };
+
+    if (turno.nombre === 'Toby') {
+        editor.agregar('Lola', atencion);
+        const deshecha = editor.deshacer();
+        if (!deshecha) {
+            throw new Error('No se pudo deshacer el registro incorrecto de Lola.');
+        }
+        console.log('Corrección | Atención de Toby registrada por error en Lola y deshecha');
+    }
+
+    editor.agregar(turno.nombre, atencion);
+
     console.log(
         `${orden} | ${turno.nombre} | ${turno.tipo} | ` +
         `${formatearHora(turno.llegada)} | ${formatearHora(inicio)} | ${espera} min`
@@ -80,3 +103,17 @@ console.log(`Pacientes atendidos: ${reporte.length}`);
 console.log(`Espera promedio urgencias: ${promedioUrgencias.toFixed(2)} minutos`);
 console.log(`Espera promedio consultas generales: ${promedioConsultas.toFixed(2)} minutos`);
 console.log(`Pacientes pendientes: ${recepcion.estadoRecepcion().total}`);
+
+console.log('\nHistoriales finales');
+mascotasAtendidas.forEach(nombre => {
+    const historial = editor.registro.obtenerHistorial(nombre);
+    const atenciones = historial === null ? [] : historial.aArreglo();
+    console.log(`${nombre}: ${atenciones.length} atención`);
+});
+
+const totalAtenciones = mascotasAtendidas.reduce((total, nombre) => {
+    const historial = editor.registro.obtenerHistorial(nombre);
+    return total + (historial === null ? 0 : historial.obtenerTamanio());
+}, 0);
+
+console.log(`Atenciones registradas: ${totalAtenciones}`);

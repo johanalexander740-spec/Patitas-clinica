@@ -262,3 +262,18 @@ La prueba confirma que:
 - Una acción nueva vacía rehacer.
 - Una petición de deshacer o rehacer sobre una pila vacía devuelve `false` o no cambia
   el historial.
+
+## MiniReto 8 - Integración de recepción, editor e historiales
+
+En la simulación los turnos terminados pasan por `Editor` y se registran en el
+historial de su mascota. Para probar la corrección, la atención de Toby se registra
+primero por error en Lola. El editor deshace esa acción y elimina el dato incorrecto
+antes de agregar la atención al historial de Toby.
+
+La salida muestra las 7 atenciones con su hora, el promedio de espera de urgencias
+y consultas generales, los historiales finales y el total de atenciones. Si se llama
+al siguiente turno con recepción vacía, devuelve `null` y termina sin error.
+
+Agregué `pruebas/simulacion.js` para comprobar automáticamente la corrección,
+los siete turnos atendidos, los cero pacientes pendientes y las siete atenciones
+finales.
